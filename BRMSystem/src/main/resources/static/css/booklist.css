@@ -1,0 +1,418 @@
+@charset "UTF-8";
+
+/* ================================
+   全体のフォント統一
+================================ */
+body {
+	font-family: "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+	font-weight: 400;
+	color: #333;
+	
+	padding-top:100px;
+}
+
+/* ================================
+   シンプル検索バー（上部）ガラス風
+================================ */
+.simple-search-bar {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto 15px auto;
+    padding: 16px 20px;
+
+    /* ★ ガラス効果 */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* 入力欄（ガラスに馴染むように） */
+.simple-search-bar input {
+    flex: 1;
+    padding: 12px 16px;
+
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+
+    font-size: 16px;
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.simple-search-bar input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 8px rgba(255, 150, 150, 0.45);
+}
+
+/* ボタン共通（ガラス風） */
+.simple-search-bar button {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.45);
+    font-size: 15px;
+    font-weight: bold;
+
+    backdrop-filter: blur(6px);
+    transition: background-color 0.25s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+/* 検索ボタン（色付きガラス） */
+#keywordSearchButton  {
+    background: rgba(255, 127, 127, 0.55);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+#keywordSearchButton:hover {
+    background: rgba(255, 95, 95, 0.75);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 95, 95, 0.35);
+}
+
+
+/* ▼ フィルターアイコンボタン（画像対応・ガラス風） */
+.filter-icon-btn .filter-icon-img {
+    width: 24px;      /* ← 画像の横幅 */
+    height: 22px;     /* ← 画像の高さ（検索ボタンと同じくらい） */
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+
+/* ================================
+   モーダル
+================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal-content {
+    width: 92%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 30px 24px 30px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    position: relative;
+    animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #777;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.search-form-modal .form-row {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.search-form-modal label {
+    font-weight: bold;
+    margin-right: 10px;
+    min-width: 90px;
+}
+
+.rating-radio-group {
+    display: flex;
+    gap: 12px;
+}
+
+/* ▼ 出版年（範囲指定：Min〜Max） */
+.form-row input[type="number"] {
+    width: 90px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    transition: box-shadow 0.2s ease;
+}
+
+.form-row input[type="number"]:focus {
+    outline: none;
+    box-shadow: 0 0 6px rgba(255, 150, 150, 0.4);
+}
+
+.range-separator {
+    margin: 0 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* ▼ 適用ボタン */
+#applyFilterButton {
+    width: 100%;
+    padding: 10px 0;
+    background-color: #ff7f7f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+#applyFilterButton:hover {
+    background-color: #ff5f5f;
+    transform: translateY(-2px);
+}
+
+/* ▼ モーダル内の検索ボタン（追加） */
+#modalSearchButton {
+    width: 100%;
+    padding: 10px 0;
+    background-color: #7fbfff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+#modalSearchButton:hover {
+    background-color: #5faeff;
+    transform: translateY(-2px);
+}
+
+/* ▼ モーダル内メッセージ表示 */
+.modal-message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    min-height: 22px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* ▼ エラーメッセージ（赤字） */
+.modal-message.error {
+    color: red;
+}
+
+/* ================================
+   カード一覧レイアウト
+================================ */
+.book-card-list {
+    width: 100%;
+    max-width: 1400px;
+    margin: 30px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: center;
+}
+
+/* ================================
+   カード本体
+================================ */
+.book-card {
+    width: 260px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 0 18px 12px 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* ================================
+   カード画像
+================================ */
+.book-card-image {
+    width: calc(100% + 36px);
+    height: 165px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 14px 14px 0 0;
+    margin: 0 -18px 10px -18px;
+}
+
+/* ================================
+   本の情報
+================================ */
+.book-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 6px 0 4px 0;
+    line-height: 1.25;
+}
+
+.book-title a {
+    color: #007BFF;
+    text-decoration: none;
+}
+
+.book-title a:hover {
+    text-decoration: underline;
+}
+
+.book-author {
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #555;
+    line-height: 1.3;
+}
+
+.book-summary {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.book-rating {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* ================================
+   ▼ 出版年＋ISBN（横並び）
+================================ */
+.book-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+.book-year {
+    font-size: 13px;
+    color: #555;
+}
+
+.book-isbn {
+    font-size: 12px;
+    color: #666;
+}
+
+/* ================================
+   お気に入りアイコン
+================================ */
+.favorite-icon {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+    z-index: 20;
+}
+
+.favorite-icon:hover {
+    color: #ff9aaa;
+    transform: scale(1.15);
+}
+
+.favorite-icon.active {
+    color: red;
+    transform: scale(1.2);
+}
+
+.favorite-icon.active:hover {
+    color: #ff4d4d;
+    transform: scale(1.25);
+}
+
+/* ================================
+   ▼ 書籍一覧へ戻るリンク
+================================ */
+#backToListLink {
+    display: inline-block;
+    padding: 10px 20px;
+
+    /* ★ ガラス風の背景（赤みを残す） */
+    background: rgba(255, 127, 127, 0.55);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+
+    /* ★ 白い縁 */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+
+    /* ★ 文字 */
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+
+    /* ★ 影とアニメーション */
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    transition: 0.25s ease;
+}
+
+/* ホバー時：透明度アップ＋少し浮く */
+#backToListLink:hover {
+    background: rgba(255, 127, 127, 0.75);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}

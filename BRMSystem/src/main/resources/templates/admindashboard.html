@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>管理者ダッシュボード</title>
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+	<link th:href="@{/css/admindashboard.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<div class="admin-dashboard">
+
+		<!-- タイトル -->
+		<div class="dashboard-header">
+			<h1 class="dashboard-title">管理者ダッシュボード</h1>
+
+			<!-- ★ 修正：書籍追加画面へのリンク -->
+			<a th:href="@{/booklist/add}" class="add-book-btn">＋ 書籍を追加</a>
+		</div>
+
+		<!-- 統計カード -->
+		<div class="stats-grid">
+
+			<div class="stat-card glass">
+				<h3>総書籍数</h3>
+				<p class="stat-value" th:text="${totalBooks}"></p>
+				<p class="stat-subtext">登録されている書籍</p>
+			</div>
+
+			<div class="stat-card glass">
+				<h3>総レビュー数</h3>
+				<p class="stat-value" th:text="${totalReviews}"></p>
+				<p class="stat-subtext">投稿されたレビュー</p>
+			</div>
+
+			<div class="stat-card glass">
+				<h3>平均評価</h3>
+				<p class="stat-value" th:text="${#numbers.formatDecimal(averageRating, 1, 1)}"></p>
+				<p class="stat-subtext">全書籍の平均</p>
+			</div>
+
+			<div class="stat-card glass">
+				<h3>アクティビティ</h3>
+				<p class="stat-value" th:text="${#numbers.formatDecimal(activity, 1, 1)}"></p>
+				<p class="stat-subtext">書籍あたりのレビュー</p>
+			</div>
+
+		</div>
+
+		<div class="bottom-sections">
+
+			<!-- 最近追加された書籍 -->
+			<div class="recent-books section-card glass">
+				<h2>最近追加された書籍</h2>
+
+				<div class="recent-books-list">
+					<a th:each="b : ${recentBooks}" th:href="@{/book/detail/{id}(id=${b.id})}" class="book-card-link">
+
+						<div class="book-card">
+							<img th:src="${b.imageUrl}" alt="book cover" class="book-thumb">
+
+							<div class="book-info">
+								<div class="book-title" th:text="${b.title}"></div>
+								<div class="book-author" th:text="${b.author}"></div>
+								<div class="book-year" th:text="${b.publishYear + '年'}"></div>
+							</div>
+						</div>
+
+					</a>
+				</div>
+
+			</div>
+
+			<!-- 最近のレビュー -->
+			<div class="glass section-card recent-reviews">
+				<h2>最近のレビュー</h2>
+
+				<div class="review-list">
+					<a th:each="r : ${recentReviews}" th:href="@{/booklist/reviewlist/review/{id}(id=${r.id})}"
+						class="review-item-link">
+
+						<div class="review-item">
+							<div class="review-user" th:text="${r.user.username}"></div>
+							<div class="review-book-title" th:text="${r.book.title}"></div>
+							<div class="review-content" th:text="${r.content}"></div>
+
+							<div class="review-rating">
+								<span th:each="i : ${#numbers.sequence(1, 5)}"
+									th:text="${i <= r.rating} ? '★' : '☆'"></span>
+							</div>
+						</div>
+
+					</a>
+				</div>
+			</div>
+
+			<!-- 高評価の書籍 -->
+			<div class="glass section-card full-width top-rated-books">
+				<h2>高評価の書籍</h2>
+
+				<div class="top-rated-books-list">
+
+					<div th:each="b : ${topRatedBooks}" class="top-book-card">
+
+						<a th:href="@{/book/detail/{id}(id=${b.id})}" class="top-book-card-link">
+
+							<img th:src="${b.imageUrl}" alt="book cover" class="top-book-thumb">
+
+							<div class="top-book-info">
+								<div class="top-book-title" th:text="${b.title}"></div>
+								<div class="top-book-author" th:text="${b.author}"></div>
+
+								<div class="top-book-meta">
+									<span class="top-book-rating">
+										⭐ <span th:text="${#numbers.formatDecimal(b.rating, 1, 1)}"></span>
+									</span>
+									<span class="top-book-review-count">
+										(<span th:text="${#lists.size(b.reviews)}"></span> レビュー)
+									</span>
+								</div>
+							</div>
+
+						</a>
+
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

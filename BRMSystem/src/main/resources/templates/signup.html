@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>ユーザー登録</title>
+	<link th:href="@{/css/auth.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<form th:action="@{/signup}" th:object="${signupForm}" method="post">
+
+		<h3>Sign up</h3>
+
+		<!-- ログインID -->
+		<label for="loginId">ログインID</label>
+		<input type="text" id="loginId" th:field="*{loginId}" placeholder="Login ID">
+
+		<!-- ★ 追加：ユーザー名（username） -->
+		<label for="username">ユーザーネーム</label>
+		<input type="text" id="username" th:field="*{username}" placeholder="User Name">
+
+		<!-- パスワード -->
+		<label for="password">パスワード</label>
+		<input type="password" id="password" th:field="*{password}" placeholder="Password">
+
+		<!-- メッセージ表示（複数対応） -->
+		<div th:if="${messages}">
+			<span th:each="msg : ${messages}" th:text="${msg}" class="error-message"></span>
+		</div>
+
+		<!-- 登録ボタン -->
+		<button type="submit">Create Account</button>
+
+		<!-- ログインへ戻る -->
+		<a th:href="@{/login}" class="signup-link">☆ Back to login ☆</a>
+
+	</form>
+
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+@charset "UTF-8";
+
+/* ================================
+   メインコンテンツ
+================================ */
+.home-main {
+    position: relative;
+    font-family: sans-serif;
+}
+
+/* ================================
+   ヒーロー画像
+================================ */
+.hero-fixed {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-fixed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-fixed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,0) 120px),
+        linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0) 120px),
+        linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0) 120px),
+        linear-gradient(to left, rgba(255,255,255,1), rgba(255,255,255,0) 120px);
+
+    background-repeat: no-repeat;
+    background-position: top, bottom, left, right;
+    background-size:
+        100% 120px,
+        100% 120px,
+        120px 100%,
+        120px 100%;
+}
+
+/* ================================
+   3つのカードを右上に配置
+================================ */
+.hero-card-wrapper {
+    position: absolute;
+    top: 200px;
+    right: 0px;
+    z-index: 10;
+
+    display: flex;
+    gap: 80px;
+}
+
+/* ================================
+   カード本体
+================================ */
+.hero-card {
+    position: relative;
+    width: 400px;
+    height: 650px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 30px rgba(90, 116, 138, 0.3);
+
+    /* ★ カード全体の淵をフェードアウトさせるマスク */
+    -webkit-mask-image: radial-gradient(
+        circle,
+        black 55%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        circle,
+        black 55%,
+        transparent 100%
+    );
+}
+
+/* ================================
+   クロスフェード用の画像設定
+================================ */
+.hero-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    opacity: 1;
+    transition: opacity 2.2s ease;
+}
+
+/* ================================
+   英文メッセージ
+================================ */
+.hero-message {
+    position: absolute;
+    top: 700px;     /* ★ 下に下げた（150 → 200） */
+    left: 80px;
+    z-index: 20;
+
+    width: 480px;
+    color: #333;
+    font-size: 20px;   /* ★ 少し小さく（22 → 20） */
+    line-height: 1.7;
+    font-weight: 300;
+
+    white-space: nowrap; /* 自動改行を禁止 */
+
+    animation: fadeMessage 2.8s ease-out forwards;
+}
+
+/* 最後の行だけ強調 */
+.hero-message p:last-child {
+    font-size: 26px;   /* ★ 少し小さく（30 → 26） */
+    font-weight: 400;
+    margin-left: 60px;
+    letter-spacing: 1px;
+}
+
+
+/* ================================
+   メッセージのフェードイン
+================================ */
+@keyframes fadeMessage {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   初回フェードインアニメーション
+================================ */
+
+/* 上からフェードイン */
+@keyframes fadeFromTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 下からフェードイン */
+@keyframes fadeFromBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* カード① → 上からフェード */
+.hero-card-1 {
+    margin-top: -120px;
+    animation: fadeFromTop 2.5s ease-out forwards;
+}
+
+/* カード② → 下からフェード */
+.hero-card-2 {
+    margin-top: 80px;
+    animation: fadeFromBottom 2.5s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+/* カード③ → 上からフェード */
+.hero-card-3 {
+    margin-top: -20px;
+    animation: fadeFromTop 2.5s ease-out forwards;
+    animation-delay: 0.6s;
+}

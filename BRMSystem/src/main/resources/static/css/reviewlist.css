@@ -1,0 +1,200 @@
+@charset "UTF-8";
+
+/* 全体レイアウト */
+.review-list-container {
+    width: 90%;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+/* エラーメッセージ */
+.error-message {
+    color: red;
+    font-weight: bold;
+    margin: 15px 0;
+    text-align: center;
+}
+
+/* ★★★ カード一覧を横並びにする ★★★ */
+.review-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* ★★★ レビューカード本体（スクショサイズに最適化） ★★★ */
+.review-card {
+    width: 270px;                 /* ← スクショに近い幅 */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 0 16px 14px 16px;    /* ← 上0、左右16、下14 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* ★★★ カード上部の画像エリア（スクショサイズに最適化） ★★★ */
+.review-card-image {
+    width: calc(100% + 32px);     /* padding 16px × 2 を打ち消す */
+    height: 155px;                /* ← スクショに近い高さ */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px 12px 0 0;
+    margin: 0 -16px 12px -16px;   /* 下の余白を控えめに */
+    display: block;
+}
+
+/* 書籍名 */
+.review-book-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* レビュー本文 */
+.review-content {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+/* 評価 */
+.review-rating {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* 投稿者 */
+.review-user {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+/* ★★★ 役に立った ★★★ */
+.review-helpful {
+    margin-bottom: 8px;
+}
+
+.helpful-count {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.helpful-btn {
+    font-weight: bold;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.helpful-btn.add {
+    background: #e7f0ff;
+    color: #0066cc;
+}
+
+.helpful-btn.remove {
+    background: #ffe7e7;
+    color: #cc0000;
+}
+
+.helpful-btn:hover {
+    opacity: 0.8;
+}
+
+/* ★★★ コメントセクション ★★★ */
+.comment-section {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+}
+
+.comment-section h4 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* コメント1件 */
+.comment-item {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    background: #fafafa;
+    border-radius: 6px;
+}
+
+.comment-date {
+    color: #888;
+    font-size: 11px;
+    margin-left: 5px;
+}
+
+/* コメント投稿フォーム */
+.comment-form textarea {
+    width: 100%;
+    height: 60px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    margin-bottom: 6px;
+}
+
+.comment-form button {
+    padding: 6px 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.comment-form button:hover {
+    background: #005fcc;
+}
+
+/* ★★★ 編集・削除 ★★★ */
+.review-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.delete-btn {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+/* 戻るリンク */
+.add-review-link {
+    margin-top: 30px;
+    text-align: center;
+}

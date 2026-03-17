@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Home</title>
+
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+	<link th:href="@{/css/home.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- ▼ 共通ヘッダー -->
+	<div th:replace="fragments/header :: siteHeader"></div>
+
+	<main class="home-main">
+
+		<!-- ▼ ヒーロー画像 -->
+		<div class="hero-fixed">
+			<img src="/images/home/diamond.jpg" alt="">
+		</div>
+
+		<!-- ▼ 英文メッセージ -->
+		<div class="hero-message">
+			<p>You'll find the book you're looking for.</p>
+			<p>If you'd like, why not share your favorite books with people all over the world?</p>
+			<p>I hope you find your favorite…</p>
+		</div>
+
+		<!-- ▼ 3つのカードを右上に配置するラッパー -->
+		<div class="hero-card-wrapper">
+			<div class="hero-card hero-card-1">
+				<img src="/images/home/card-1.jpg" alt="">
+			</div>
+			<div class="hero-card hero-card-2">
+				<img src="/images/home/card-2.jpg" alt="">
+			</div>
+			<div class="hero-card hero-card-3">
+				<img src="/images/home/card-3.jpg" alt="">
+			</div>
+		</div>
+
+	</main>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+
+			/* ================================
+			   ▼ カード画像スライドショー
+			================================= */
+			const allImages = [
+				"/images/home/card-1.jpg",
+				"/images/home/card-1b.jpg",
+				"/images/home/card-1c.jpg",
+				"/images/home/card-2.jpg",
+				"/images/home/card-2b.jpg",
+				"/images/home/card-2c.jpg",
+				"/images/home/card-3.jpg",
+				"/images/home/card-3b.jpg",
+				"/images/home/card-3c.jpg"
+			];
+
+			const intervalTime = 10000;
+			const fadeTime = 2200;
+
+			// プリロード
+			allImages.forEach(src => {
+				const img = new Image();
+				img.src = src;
+			});
+
+			function shuffle(array) {
+				return array
+					.map(v => ({v, r: Math.random()}))
+					.sort((a, b) => a.r - b.r)
+					.map(obj => obj.v);
+			}
+
+			let imageQueue = shuffle([...allImages]);
+
+			const cards = [1, 2, 3].map(num => {
+				const card = document.querySelector(`.hero-card-${num}`);
+				const imgA = card.querySelector("img");
+				const imgB = imgA.cloneNode(true);
+				card.appendChild(imgB);
+
+				imgA.style.transition = `opacity ${fadeTime}ms ease`;
+				imgB.style.transition = `opacity ${fadeTime}ms ease`;
+
+				imgA.style.opacity = 1;
+				imgB.style.opacity = 0.01;
+
+				return {imgA, imgB, showingA: true};
+			});
+
+			let index = 0;
+
+			function startFade() {
+
+				if (index + 3 > imageQueue.length) {
+					imageQueue = shuffle([...allImages]);
+					index = 0;
+				}
+
+				const set = imageQueue.slice(index, index + 3);
+
+				cards.forEach((card, i) => {
+					const nextSrc = set[i];
+
+					// ★ カードごとに 200ms ずらす
+					setTimeout(() => {
+						if (card.showingA) {
+							card.imgB.src = nextSrc;
+							card.imgB.style.opacity = 1;
+							card.imgA.style.opacity = 0.01;
+						} else {
+							card.imgA.src = nextSrc;
+							card.imgA.style.opacity = 1;
+							card.imgB.style.opacity = 0.01;
+						}
+
+						card.showingA = !card.showingA;
+					}, i * 200);
+				});
+
+				index += 3;
+
+				setTimeout(startFade, intervalTime);
+			}
+
+			setTimeout(startFade, intervalTime);
+
+		});
+
+	</script>
+
+</body>
+
+</html>

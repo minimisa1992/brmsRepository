@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+/* 背景画面 */
+body {
+	background-image: url('tea.jpg');	
+	background-size: cover;
+	background-color:rgba(255,255,255,0.4);
+	background-blend-mode:lighten;
+
+}
+
+body {
+    font-family: "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+}

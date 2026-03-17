@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${review.id != null} ? 'レビュー編集' : 'レビュー投稿'">レビューフォーム</title>
+	<!-- 共通デザイン -->
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+	<!-- レビューフォーム専用デザイン -->
+	<link th:href="@{/css/reviewform.css}" rel="stylesheet" />
+</head>
+
+<body>
+	<!-- 共通ヘッダー -->
+	<div th:replace="fragments/header :: siteHeader"></div>
+
+	<main class="form-container">
+		<!-- タイトル切り替え -->
+		<h2 th:text="${review.id != null} ? 'レビュー編集' : 'レビュー投稿'"></h2>
+
+		<!-- ★ 追加：対象書籍の表示 -->
+		<div class="target-book-info" th:if="${book != null}">
+			<p><strong>対象書籍:</strong> <span th:text="${book.title}"></span></p>
+			<p th:if="${book.author != null}">
+				<strong>著者:</strong> <span th:text="${book.author}"></span>
+			</p>
+		</div>
+
+		<!-- エラーメッセージ -->
+		<div th:if="${errorMessage}" th:text="${errorMessage}" class="error-message"></div>
+
+		<!-- 投稿/編集フォーム -->
+		<form th:action="@{${review.id} != null ? 
+		                  '/booklist/reviewlist/edit/' + ${review.id} : 
+		                  '/booklist/reviewlist/add/' + ${bookId}}" th:object="${review}" method="post">
+
+
+			<!-- レビュー本文 -->
+			<div class="form-group">
+				<label for="content">レビュー本文:</label><br>
+				<textarea id="content" th:field="*{content}" class="review-textarea"></textarea>
+				<div th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error-message"></div>
+			</div>
+
+			<!-- 評価選択 -->
+			<div class="form-group">
+				<label>評価 (1〜5):</label><br>
+				<div class="rating-buttons">
+					<input type="radio" th:field="*{rating}" id="rating1" value="1" />
+					<label for="rating1">1</label>
+
+					<input type="radio" th:field="*{rating}" id="rating2" value="2" />
+					<label for="rating2">2</label>
+
+					<input type="radio" th:field="*{rating}" id="rating3" value="3" />
+					<label for="rating3">3</label>
+
+					<input type="radio" th:field="*{rating}" id="rating4" value="4" />
+					<label for="rating4">4</label>
+
+					<input type="radio" th:field="*{rating}" id="rating5" value="5" />
+					<label for="rating5">5</label>
+				</div>
+				<div th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" class="error-message"></div>
+			</div>
+
+			<!-- 更新・キャンセルボタン -->
+			<div class="form-actions">
+				<button type="submit" th:text="${review.id != null} ? '更新' : '投稿'"></button>
+				<a th:if="${review.book != null}"
+					th:href="@{/booklist/reviewlist/book/{bookId}(bookId=${review.book.id})}">
+					キャンセル
+				</a>
+				<a th:if="${review.book == null and bookId != null}"
+					th:href="@{/booklist/reviewlist/book/{bookId}(bookId=${bookId})}">
+					キャンセル
+				</a>
+			</div>
+		</form>
+	</main>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+@charset "UTF-8";
+
+/* 画面全体の背景設定 */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+*, *:before, *:after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* 背景画像 */
+body {
+    background-image: url('tea.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+
+    font-family: 'Poppins', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+
+/* ★ ガラス枠（外側） */
+form {
+    /* height: 520px; ← 固定高さをやめる */
+    width: 700px;
+
+    background-color: rgba(255,255,255,0.13);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    /*-webkit-backdrop-filter: blur(10px);*/
+
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 40px rgba(8,7,16,0.6);
+
+    padding: 50px 35px;
+
+    /* 中身を縦に並べて中央寄せ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* 最低限の高さだけ確保しておく */
+    min-height: 520px;
+}
+
+form * {
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    outline: none;
+    border: none;
+}
+
+form h3 {
+    font-size: 35px;
+    font-weight: 550;
+    line-height: 42px;
+    text-align: center;
+}
+
+/* 入力欄・ボタンの横幅（フォーム内で100%） */
+label,
+input,
+button,
+.error-message,
+.signup-link {
+    width: 100%;
+}
+
+/* ラベル */
+label {
+    display: block;
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* ログインID・パスワード入力欄 */
+form input[type="text"],
+form input[type="password"] {
+    width: 400px;
+    height: 55px;
+    line-height: 55px;
+
+    background-color: rgba(255,255,255,0.18);
+    border: 0.5px solid rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.9);
+
+    border-radius: 15px;
+    padding: 0 14px;
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 300;
+}
+
+::placeholder {
+    color: rgba(255,255,255,0.75);
+}
+
+/* エラーメッセージ */
+.error-message {
+    display: block;
+    margin-top: 25px;
+    font-size: 18px;
+    color: rgb(106, 22, 121);
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+	opacity: 0; 
+	animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+	 to { 
+		opacity: 1; }
+ }
+
+/* サインインボタン */
+button {
+    width: 360px;
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.6); /* 少し透明に */
+    backdrop-filter: blur(8px);           /* ガラス感 */
+    color: #080710;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.25s ease;           /* ホバーを滑らかに */
+}
+
+/* ★ ガラス風ホバー */
+button:hover {
+    background: rgba(255, 255, 255, 0.85); /* 光が当たったように明るく */
+    transform: translateY(-3px);           /* ふわっと浮く */
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4); /* ガラスの光の影 */
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* SNS ログイン */
+.social {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.social div {
+    flex: 1;
+    max-width: 150px;
+    height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.27);
+    color: #eaf0fb;
+    cursor: pointer;
+
+    font-size: 30px;
+    padding: 0;
+}
+
+.social div:hover {
+    background-color: rgba(255,255,255,0.47);
+}
+
+
+/* ★ Sign up リンク：枠の中に収めて大きくする */
+.signup-link {
+    width: 400px;          /* 入力欄と揃える */
+    margin-top: 25px;
+    text-align: center;
+    font-size: 30px;       /* 文字を大きく */
+    text-decoration: none;
+    color: #ffffff;
+    opacity: 0.9;
+    display: block;
+}
+.signup-link:hover {
+    opacity: 1;
+}

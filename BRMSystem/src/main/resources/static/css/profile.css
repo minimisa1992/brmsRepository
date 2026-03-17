@@ -1,0 +1,236 @@
+@charset "UTF-8";
+
+/* ================================
+   画面全体の横スクロールを消す
+================================ */
+body {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    overflow-x: hidden;
+}
+
+/* ================================
+   カード全体をクリック可能にする
+================================ */
+.card-link {
+    display: block;          /* ★ aタグをブロック化してカード全体をクリック可能に */
+    text-decoration: none;   /* 下線を消す */
+    color: inherit;          /* 文字色を継承 */
+    cursor: pointer;         /* ★ カーソルを指マークに */
+}
+
+/* ================================
+   全体レイアウト
+================================ */
+.profile-layout {
+    width: 90%;
+    max-width: 1400px;
+    margin: 160px auto 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* ================================
+   左カラム（レビュー・お気に入り）
+================================ */
+.profile-container {
+    flex: 7;
+    min-width: 0;
+}
+
+/* ▼ 左側の外枠（ガラスカード） */
+.review-card-block,
+.favorite-card-block {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    padding: 20px 24px;
+    margin-bottom: 25px;
+}
+
+.review-card-block h3,
+.favorite-card-block h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    color: #333;
+}
+
+/* ================================
+   スクロール領域（ここは縦だけ）
+================================ */
+.review-scroll,
+.favorite-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0 !important;
+
+    border-radius: 12px;
+}
+
+/* スクロールバー */
+.review-scroll::-webkit-scrollbar,
+.favorite-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.review-scroll::-webkit-scrollbar-thumb,
+.favorite-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+}
+
+/* ================================
+   書籍画像（左側に表示）
+================================ */
+.book-thumb {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ================================
+   1件分のカード（横並び）
+================================ */
+.review-item,
+.favorite-item {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;   /* ★ 画像を上下中央に */
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+
+    padding: 12px 14px;
+    width: 100%;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.25s ease;
+}
+
+.review-item:hover,
+.favorite-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* テキスト部分（縦並び） */
+.review-text,
+.favorite-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.review-item h4,
+.favorite-item h4 {
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.review-item p,
+.favorite-item p {
+    font-size: 0.85rem;
+    margin: 2px 0;
+}
+
+/* ================================
+   右カラム（プロフィールカード）
+================================ */
+.profile-floating-block {
+    flex: 3;
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    padding: 25px 20px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* プロフィール画像 */
+.profile-floating-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 編集アイコン */
+.edit-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* 名前＋編集アイコン */
+.name-and-edit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.profile-floating-name {
+    font-size: 26px;
+    font-weight: 600;
+    color: #333;
+}
+
+.edit-icon-btn:hover {
+    transform: scale(1.25);
+}
+
+.profile-detail-block {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px 18px;
+}
+
+.profile-detail-item {
+    margin-bottom: 20px;
+}
+
+.profile-detail-item strong {
+    display: block;
+    text-align: left;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.profile-detail-item p {
+    display: block;
+    text-align: center;
+    margin-top: 6px;
+    font-size: 16px;
+    color: #333;
+}
+

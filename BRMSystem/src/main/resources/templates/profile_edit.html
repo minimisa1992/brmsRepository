@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>プロフィール編集</title>
+
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+	<link th:href="@{/css/profile_edit.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<!-- フォームを中央寄せするラッパー -->
+	<div class="edit-wrapper">
+		<div class="profile-container">
+
+			<h2>プロフィール編集</h2>
+
+			<form th:action="@{/profile/edit}" th:object="${profile}" method="post">
+
+				<label>プロフィール画像URL：</label>
+				<input type="text" th:field="*{profileImage}" placeholder="画像URLを入力">
+				<br><br>
+
+				<label>ユーザーネーム：</label>
+				<input type="text" th:field="*{user.username}" placeholder="ユーザーネームを入力">
+				<br><br>
+
+				<label>性別：</label>
+				<input type="text" th:field="*{gender}" placeholder="例：女性 / 男性 / その他">
+				<br><br>
+
+				<label>好きな本：</label>
+				<input type="text" th:field="*{favoriteBook}" placeholder="例：ハリーポッター / 告白 / 君の名は など">
+				<br><br>
+
+				<label>自己紹介：</label><br>
+				<textarea th:field="*{introduction}" rows="5" cols="40"></textarea>
+				<br><br>
+
+				<button type="submit">保存する</button>
+			</form>
+
+			<br>
+			<a th:href="@{/profile}">戻る</a>
+
+		</div>
+	</div>
+
+</body>
+
+</html>
+

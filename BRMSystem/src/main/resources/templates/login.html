@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>ログインフォーム</title>
+	<link th:href="@{/css/auth.css}" rel="stylesheet" />
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+	<form th:action="@{/login}" method="post" th:object="${loginForm}">
+
+		<h3>Log in</h3>
+
+		<label for="loginId">ログインID</label>
+		<input type="text" id="loginId" th:field="*{loginId}" placeholder="User Name" />
+
+		<label for="password">パスワード</label>
+		<input type="password" id="password" th:field="*{password}" placeholder="Password" />
+
+		<!-- ★ エラーメッセージ表示 -->
+		<span th:if="${param.error}" th:text="#{login.wrongInput}" class="error-message"></span>
+
+		<button type="submit">Sign in</button>
+
+		<!-- ★ SNS ログイン（Google / Facebook / X） -->
+		<div class="social">
+			<div class="go">
+				<i class="fab fa-google"></i>
+			</div>
+			<div class="fb">
+				<i class="fab fa-facebook"></i>
+			</div>
+			<div class="x">
+				<i class="fab fa-x-twitter"></i>
+			</div>
+		</div>
+
+		<a th:href="@{/signup}" class="signup-link">☆ Sign up ☆</a>
+
+	</form>
+
+</body>
+
+</html>

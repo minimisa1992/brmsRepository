@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>ユーザープロファイル</title>
+
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+	<link th:href="@{/css/profile.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<!-- ★ 左：プロフィール本体　右：画像＋名前＋詳細 -->
+	<div class="profile-layout">
+
+		<!-- 左カラム -->
+		<div class="profile-container">
+
+			<div th:if="${user.profile == null}">
+				<p>
+					プロフィールがまだ登録されていません。
+					<a th:href="@{/profile/edit}">こちら</a>から設定できます。
+				</p>
+			</div>
+
+			<hr>
+
+			<div class="profile-container">
+
+				<!-- ▼ レビュー一覧カード -->
+				<section class="review-card-block">
+					<h3>投稿したレビュー一覧</h3>
+
+					<div class="review-scroll">
+
+						<div th:if="${#lists.isEmpty(reviews)}">
+							<p>まだレビューが投稿されていません。</p>
+						</div>
+
+						<!-- ★ カード全体をクリック可能に -->
+						<a th:each="review : ${reviews}" th:href="@{/book/detail/{id}(id=${review.book.id})}"
+							class="card-link">
+
+							<div class="review-item">
+
+								<!-- 書籍画像 -->
+								<img th:src="${review.book.imageUrl}" alt="書籍画像" class="book-thumb">
+
+								<!-- テキスト部分 -->
+								<div class="review-text">
+									<h4 th:text="${review.book.title}">書籍タイトル</h4>
+
+									<p>
+										<strong>評価：</strong>
+										<span th:text="${review.rating}"></span>
+									</p>
+
+									<p>
+										<strong>レビュー内容：</strong><br>
+										<span th:text="${review.content}"></span>
+									</p>
+								</div>
+
+							</div>
+
+						</a>
+
+					</div>
+				</section>
+
+				<!-- ▼ お気に入り一覧カード -->
+				<section class="favorite-card-block">
+					<h3>お気に入り書籍一覧</h3>
+
+					<div class="favorite-scroll">
+
+						<div th:if="${#lists.isEmpty(favorites)}">
+							<p>お気に入りに登録された書籍はありません。</p>
+						</div>
+
+						<!-- ★ カード全体をクリック可能に -->
+						<a th:each="fav : ${favorites}" th:href="@{/book/detail/{id}(id=${fav.book.id})}"
+							class="card-link">
+
+							<div class="favorite-item">
+
+								<!-- 書籍画像 -->
+								<img th:src="${fav.book.imageUrl}" alt="書籍画像" class="book-thumb">
+
+								<!-- テキスト部分 -->
+								<div class="favorite-text">
+									<h4 th:text="${fav.book.title}">書籍タイトル</h4>
+
+									<p>
+										<strong>著者：</strong>
+										<span th:text="${fav.book.author}"></span>
+									</p>
+
+									<p>
+										<strong>登録日：</strong>
+										<span th:text="${#temporals.format(fav.createdAt, 'yyyy/MM/dd HH:mm')}"></span>
+									</p>
+								</div>
+
+							</div>
+
+						</a>
+
+					</div>
+				</section>
+
+			</div>
+
+		</div><!-- /.profile-container -->
+
+		<!-- 右カラム：画像＋名前＋プロフィール詳細 -->
+		<div class="profile-floating-block">
+
+			<img th:src="@{${user.profile.profileImage}}" alt="プロフィール画像" class="profile-floating-image">
+
+			<div class="name-and-edit">
+				<span class="profile-floating-name" th:text="${user.username}"></span>
+
+				<a th:href="@{/profile/edit}" class="edit-icon-btn">
+					<img src="/images/edit-icon2.png" alt="編集" class="edit-icon-img">
+				</a>
+			</div>
+
+			<div class="profile-detail-block">
+
+				<div class="profile-detail-item">
+					<strong>性別：</strong>
+					<p th:text="${user.profile.gender}">未設定</p>
+				</div>
+
+				<div class="profile-detail-item">
+					<strong>好きな本：</strong>
+					<p th:text="${user.profile.favoriteBook}">未設定</p>
+				</div>
+
+				<div class="profile-detail-item">
+					<strong>自己紹介：</strong>
+					<p th:text="${user.profile.introduction}">未設定</p>
+				</div>
+
+			</div>
+
+		</div><!-- /.profile-floating-block -->
+
+	</div><!-- /.profile-layout -->
+
+</body>
+
+</html>
+

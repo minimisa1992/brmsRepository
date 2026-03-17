@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>管理者ダッシュボード</title>
+
+    <!-- 共通デザイン -->
+    <link th:href="@{/css/common.css}" rel="stylesheet" />
+    <link th:href="@{/css/header.css}" rel="stylesheet" />
+
+    <style>
+        .admin-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background: #f0f0f0;
+        }
+
+        .action-links a {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <div th:replace="fragments/header :: siteHeader"></div>
+
+    <main class="admin-container">
+
+        <h1>管理者ダッシュボード</h1>
+        <p>管理者専用の管理画面です。</p>
+
+        <!-- 書籍管理 -->
+        <h2>書籍一覧</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>著者</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}"></td>
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td class="action-links">
+                        <a th:href="@{/booklist/edit/{id}(id=${book.id})}">編集</a>
+                        <a th:href="@{/booklist/delete/{id}(id=${book.id})}"
+                           onclick="return confirm('本当に削除しますか？');">削除</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- レビュー管理 -->
+        <h2>レビュー一覧</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>書籍</th>
+                    <th>投稿者</th>
+                    <th>評価</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="review : ${reviews}">
+                    <td th:text="${review.id}"></td>
+                    <td th:text="${review.book.title}"></td>
+                    <td th:text="${review.user.username}"></td>
+                    <td th:text="${review.rating}"></td>
+                    <td class="action-links">
+                        <a th:href="@{/booklist/reviewlist/edit/{id}(id=${review.id})}">編集</a>
+                        <form th:action="@{/booklist/reviewlist/delete/{id}(id=${review.id})}"
+                              method="post" style="display:inline;"
+                              onsubmit="return confirm('本当に削除しますか？');">
+                            <button type="submit">削除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+</body>
+
+</html>

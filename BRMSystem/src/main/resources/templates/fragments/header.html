@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8" />
+    <link th:href="@{/css/header.css}" rel="stylesheet" />	
+	<link href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap" rel="stylesheet">
+
+	
+	
+</head>
+
+<body>
+    <!-- 共通ヘッダーをフラグメント化 -->
+    <header th:fragment="siteHeader">
+        <h1>Mm Stack-Room</h1>
+
+        <nav>
+            <ul>
+                <!-- メニュー -->
+				<li><a th:href="@{/home}">Home</a></li>
+
+                <li><a th:href="@{/booklist}">Book List</a></li>
+
+                <!-- 書籍登録（一般ユーザーも使うなら常に表示） -->
+                <li><a th:href="@{/booklist/add}">Book Registration</a></li>
+
+                <li><a th:href="@{/profile}">Profile</a></li>
+
+                <!-- 管理者メニュー（ADMIN のみ表示） -->
+                <li sec:authorize="hasRole('ADMIN')">
+					<a th:href="@{/admin/dashboard}">Administrator Menu</a>
+                </li>
+				
+				<!-- ログアウト -->
+				<li><a th:href="@{/logout}" class="logout-link">Log out</a></li>
+
+                <!-- 通知 -->
+                <li class="notification-item">
+                    <a th:href="@{/notifications}" class="notification-icon">
+                        notification
+                        <span th:if="${unreadCount > 0}" class="badge" th:text="${unreadCount}"></span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+</body>
+
+</html>

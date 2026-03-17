@@ -1,0 +1,138 @@
+@charset "UTF-8";
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding-top: 50px; /* ヘッダー分の余白（通知画面用） */
+}
+
+body {
+    background-image: url('tea.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100%;
+    font-family: 'Poppins', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+
+/* ================================
+   ★ 通知ページタイトル（headerのh1より小さく）
+================================ */
+.page-title {
+    text-align: center;
+    font-size: 26px !important;
+    color: rgb(115, 92, 77);
+    margin-bottom: 25px;
+}
+
+/* ================================
+   ページ全体
+================================ */
+.notification-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+/* 外枠なし */
+.notification-card {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* ================================
+   ★ 通知1件（ガラスカード）
+================================ */
+.notification-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* 未読は少し濃く */
+.notification-item.unread {
+    background: rgba(255,255,255,0.22);
+}
+
+/* ================================
+   ★ 通知アイコン（notification の文字を小さく固定）
+   ＋ 外枠を完全に消す
+================================ */
+.notification-icon {
+    font-size: 16px !important;
+    color: #f2f2f2;
+
+    /* ★ 外枠の正体だった余白を完全に消す */
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* ================================
+   ★ 通知数（badge）だけ大きくする
+================================ */
+.notification-icon .badge {
+    font-size: 16px !important;
+    padding: 4px 8px !important;
+    border-radius: 50%;
+}
+
+/* メッセージ部分 */
+.notification-text .message {
+    font-size: 20px;
+    font-weight: bold;
+    color: rgb(255, 100, 100);
+    margin: 0 0 6px 0;
+}
+
+.notification-text .time {
+    font-size: 14px;
+    color: rgb(185, 125, 198);
+    margin: 0 0 12px 0;
+}
+
+/* レビューリンク */
+.review-link {
+    display: inline-block;
+    font-size: 15px;
+    color: rgb(0, 128, 255);
+    margin-bottom: 12px;
+    text-decoration: underline;
+}
+
+/* 既読ボタン */
+.read-btn {
+    background: #fff;
+    color: #333;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.read-btn:hover {
+    background: #e8e8e8;
+}
+
+/* 通知なし */
+.no-notification {
+    text-align: center;
+    color: #e6e6e6;
+    padding: 20px 0;
+}

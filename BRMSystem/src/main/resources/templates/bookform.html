@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${isEdit} ? '書籍情報を編集' : '書籍を追加'">書籍登録</title>
+
+	<!-- 共通デザイン -->
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+
+	<!-- 書籍登録専用デザイン -->
+	<link th:href="@{/css/bookform.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<main class="bookform-container">
+
+		<div class="bookform-card">
+
+			<!-- ★ タイトル切り替え -->
+			<h2 class="form-title" th:text="${isEdit} ? '書籍情報を編集' : '書籍を追加'">
+			</h2>
+
+			<!-- ★ 送信先を add / edit で切り替え -->
+			<form th:action="${isEdit} ? @{/booklist/edit/{id}(id=${book.id})} : @{/booklist/add}" th:object="${book}"
+				method="post" class="book-form">
+
+				<!-- タイトル -->
+				<div class="form-group">
+					<label>タイトル <span class="required">*</span></label>
+					<input th:field="*{title}" type="text" placeholder="例: Effective Java" />
+					<div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error"></div>
+				</div>
+
+				<!-- 著者 -->
+				<div class="form-group">
+					<label>著者 <span class="required">*</span></label>
+					<input th:field="*{author}" type="text" placeholder="例: Joshua Bloch" />
+				</div>
+
+				<!-- 出版年＋ISBN 横並び -->
+				<div class="form-row">
+					<div class="form-group half">
+						<label>出版年 <span class="required">*</span></label>
+						<input th:field="*{publishYear}" type="number" min="1000" max="2100" placeholder="例: 2018" />
+						<div th:if="${#fields.hasErrors('publishYear')}" th:errors="*{publishYear}" class="error"></div>
+					</div>
+
+					<div class="form-group half">
+						<label>ISBN <span class="required">*</span></label>
+						<input th:field="*{isbn}" type="text" placeholder="例: 978-0134685991" />
+					</div>
+				</div>
+
+				<!-- カバー画像URL -->
+				<div class="form-group">
+					<label>カバー画像URL</label>
+					<input th:field="*{imageUrl}" type="text" placeholder="https://example.com/image.jpg" />
+					<p class="note">空白の場合、デフォルト画像が使用されます</p>
+				</div>
+
+				<!-- 概要 -->
+				<div class="form-group">
+					<label>概要</label>
+					<textarea th:field="*{summary}" placeholder="この書籍について説明してください..."></textarea>
+				</div>
+
+				<div class="button-row">
+
+					<!-- ★ ボタン文言切り替え -->
+					<button type="submit" class="submit-btn" th:text="${isEdit} ? '更新' : '追加'">
+					</button>
+
+					<button type="button" class="cancel-btn"
+						th:onclick="|window.location.href='@{/booklist}'|">キャンセル</button>
+				</div>
+
+			</form>
+		</div>
+
+	</main>
+
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>書籍一覧</title>
+
+	<!-- 共通デザイン -->
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+
+	<!-- 書籍一覧専用デザイン -->
+	<link th:href="@{/css/booklist.css}" rel="stylesheet" />
+
+	<!-- jQuery 読み込み（CDN） -->
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+	<!-- ヘッダー -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<main>
+
+		<!-- エラーメッセージ -->
+		<p th:if="${errorMessage}" th:text="${errorMessage}" style="color:red;"></p>
+
+		<!-- 検索結果メッセージ -->
+		<p id="noResultMessage"></p>
+		<p id="resultCount"></p>
+
+		<!-- ============================
+             シンプル検索バー
+        ============================= -->
+		<div class="simple-search-bar">
+			<input type="text" id="keywordInput" placeholder="書籍名、著者、説明で検索...">
+			<button id="keywordSearchButton">検索</button>
+
+			<!-- ▼ フィルターアイコン（画像版） -->
+			<button id="toggleFilterButton" class="filter-icon-btn">
+				<img src="/images/sort-icon.png" alt="filter icon" class="filter-icon-img">
+			</button>
+		</div>
+
+		<!-- ============================
+             フィルターモーダル
+        ============================= -->
+		<div id="filterModal" class="modal-overlay" style="display:none;">
+			<div class="modal-content">
+
+				<button class="modal-close" id="closeFilterModal">×</button>
+
+				<h3 class="modal-title">検索フィルター</h3>
+
+				<section class="search-form-modal">
+					<form id="searchForm">
+
+						<!-- 評価 -->
+						<div class="form-row">
+							<label>評価:</label>
+							<div class="rating-radio-group">
+								<label><input type="checkbox" name="rating" value="1"> 1</label>
+								<label><input type="checkbox" name="rating" value="2"> 2</label>
+								<label><input type="checkbox" name="rating" value="3"> 3</label>
+								<label><input type="checkbox" name="rating" value="4"> 4</label>
+								<label><input type="checkbox" name="rating" value="5"> 5</label>
+							</div>
+						</div>
+
+						<!-- ▼ 出版年（範囲指定：Min〜Max） -->
+						<div class="form-row">
+							<label>出版年:</label>
+
+							<input type="number" id="publishYearMin" name="publishYearMin" placeholder="Min" min="0">
+							<span class="range-separator">〜</span>
+							<input type="number" id="publishYearMax" name="publishYearMax" placeholder="Max" min="0">
+						</div>
+
+						<!-- ソート -->
+						<div class="form-row">
+							<label for="sortBy">ソート:</label>
+							<select id="sortBy" name="sortBy">
+								<option value="rating">評価</option>
+								<option value="publishYear">出版年</option>
+							</select>
+						</div>
+
+						<div class="form-row button-row">
+							<button type="button" id="applyFilterButton">適用</button>
+						</div>
+
+						<div class="form-row button-row">
+							<button type="button" id="modalSearchButton">検索</button>
+						</div>
+
+						<p id="modalMessage" class="modal-message"></p>
+
+					</form>
+				</section>
+
+			</div>
+		</div>
+
+		<!-- ============================
+             カード型の検索結果表示
+        ============================= -->
+		<div class="book-card-list" id="bookListContainer">
+
+			<div th:each="book : ${books}" class="book-card">
+
+				<div class="favorite-icon" th:classappend="${favoriteBookIds.contains(book.id)} ? ' active' : ''"
+					th:data-book-id="${book.id}">
+					♥
+				</div>
+
+				<div class="book-card-image" th:style="|background-image: url('${book.imageUrl}');|"></div>
+
+				<h3 class="book-title">
+					<!-- ★ 修正済みリンク -->
+					<a th:href="@{'/book/detail/' + ${book.id}}">
+						<span th:text="${book.title}"></span>
+					</a>
+				</h3>
+
+				<p class="book-author" th:text="${book.author}"></p>
+
+				<p class="book-summary" th:text="${book.summary}"></p>
+
+				<p class="book-rating">
+					⭐ <span th:text="${book.rating}"></span>
+				</p>
+
+				<div class="book-meta-row">
+					<span class="book-year" th:text="${book.publishYear} + '年'"></span>
+					<span class="book-isbn" th:text="${book.isbn}"></span>
+				</div>
+			</div>
+		</div>
+
+		<div id="backToListWrapper" style="display:none; text-align:center; margin-top:20px;">
+			<a href="/booklist" id="backToListLink">書籍一覧へ戻る</a>
+		</div>
+
+
+		<!-- ============================
+     JS：キーワード検索＋フィルター開閉＋既存検索
+============================= -->
+		<script>
+			$(function () {
+
+				/* ============================
+				   最新年を自動セット
+				============================= */
+				$("#publishYearMax").val(new Date().getFullYear());
+
+				/* ============================
+				   条件保存用オブジェクト
+				============================= */
+				let savedCondition = null;
+
+				/* ============================
+				   フィルターモーダル開閉
+				============================= */
+				$("#toggleFilterButton").on("click", function () {
+					$("#filterModal").fadeIn(150);
+				});
+
+				$("#closeFilterModal").on("click", function () {
+					$("#filterModal").fadeOut(150);
+				});
+
+				$(document).on("click", ".modal-overlay", function (e) {
+					if (e.target === this) {
+						$("#filterModal").fadeOut(150);
+					}
+				});
+
+				/* ============================
+				   上部の検索ボタン（キーワード検索）
+				============================= */
+				$("#keywordSearchButton").on("click", function () {
+					executeSearch();
+				});
+
+				/* ============================
+				   適用ボタン（検索しない）
+				   → 条件を保存してメッセージ表示
+				============================= */
+				$("#applyFilterButton").on("click", function () {
+
+					const keyword = $("#keywordInput").val().trim();
+
+					const selectedRatings = $("input[name='rating']:checked")
+						.map(function () {return Number($(this).val());})
+						.get();
+
+					const publishYearMin = $("#publishYearMin").val();
+					const publishYearMax = $("#publishYearMax").val();
+					const sortBy = $("#sortBy").val();
+
+					savedCondition = {
+						keyword: keyword !== "" ? keyword : null,
+						ratings: selectedRatings.length > 0 ? selectedRatings : null,
+						publishYearMin: publishYearMin ? Number(publishYearMin) : null,
+						publishYearMax: publishYearMax ? Number(publishYearMax) : null,
+						sortBy: sortBy
+					};
+
+					console.log("savedCondition after apply:", savedCondition);
+
+					$("#modalMessage")
+						.removeClass("error")
+						.text("検索条件を適用しました。");
+				});
+
+				/* ============================
+				   モーダル内の検索ボタン
+				   → 条件があれば検索実行
+				============================= */
+				$("#modalSearchButton").on("click", function () {
+
+					if (!savedCondition) {
+						$("#modalMessage")
+							.addClass("error")
+							.text("検索条件を指定してください");
+						return;
+					}
+
+					const hasKeyword = savedCondition.keyword !== null;
+					const hasRatings = savedCondition.ratings && savedCondition.ratings.length > 0;
+					const hasYearMin = savedCondition.publishYearMin !== null;
+					const hasYearMax = savedCondition.publishYearMax !== null;
+
+					if (!hasKeyword && !hasRatings && !hasYearMin && !hasYearMax) {
+						$("#modalMessage")
+							.addClass("error")
+							.text("検索条件を指定してください");
+						return;
+					}
+
+					executeSearch(savedCondition);
+					$("#filterModal").fadeOut(150);
+				});
+
+				/* ============================
+				   検索実行関数（完全版）
+				============================= */
+				function executeSearch(conditionOverride = null) {
+
+					const condition = conditionOverride ?? {
+						keyword: $("#keywordInput").val().trim() || null,
+						ratings: $("input[name='rating']:checked")
+							.map(function () {return Number($(this).val());})
+							.get(),
+						publishYearMin: $("#publishYearMin").val() ? Number($("#publishYearMin").val()) : null,
+						publishYearMax: $("#publishYearMax").val() ? Number($("#publishYearMax").val()) : null,
+						sortBy: $("#sortBy").val()
+					};
+
+					$("#resultCount").text("検索中...");
+					$("#noResultMessage").text("");
+
+					$.ajax({
+						url: "/booklist/search/api",
+						method: "POST",
+						contentType: "application/json",
+						data: JSON.stringify(condition),
+
+						success: function (data) {
+
+							const container = $("#bookListContainer");
+							container.empty();
+
+							if (data.length === 0) {
+								$("#backToListWrapper").hide();
+								$("#resultCount").text("");
+								$("#noResultMessage").text("該当する書籍がありません。");
+								return;
+							}
+
+							$("#backToListWrapper").show();
+							$("#resultCount").text("検索結果: " + data.length + "件");
+
+							$.each(data, function (i, b) {
+
+								container.append(`
+	                    <div class="book-card">
+
+	                        <div class="favorite-icon ${b.isFavorite ? 'active' : ''}"
+	                             data-book-id="${b.id}">
+	                            ♥
+	                        </div>
+
+	                        <div class="book-card-image"
+	                             style="background-image: url('${b.imageUrl}');">
+	                        </div>
+
+	                        <h3 class="book-title">
+	                            <a href="/booklist/bookdetail/${b.id}">
+	                                ${b.title}
+	                            </a>
+	                        </h3>
+
+	                        <p class="book-author">${b.author ?? ''}</p>
+	                        <p class="book-summary">${b.summary ?? ''}</p>
+							<p class="book-rating">⭐ ${Number(b.rating).toFixed(1)}</p>
+
+
+	                        <div class="book-meta-row">
+	                            <span class="book-year">${b.publishYear ?? ''}年</span>
+	                            <span class="book-isbn">${b.isbn ?? ''}</span>
+	                        </div>
+
+	                    </div>
+	                `);
+							});
+						},
+
+						error: function () {
+							$("#resultCount").text("");
+							$("#noResultMessage").text("検索に失敗しました。");
+							$("#bookListContainer").empty();
+						}
+					});
+				}
+				/* ============================
+				   お気に入りトグル（♡クリック）
+				============================= */
+				$(document).on("click", ".favorite-icon", function () {
+
+					const icon = $(this);
+					const bookId = icon.data("book-id");
+
+					const isActive = icon.hasClass("active");
+					const url = isActive
+						? `/favorite/remove/${bookId}`
+						: `/favorite/add/${bookId}`;
+
+					$.post(url, function () {
+						icon.toggleClass("active");
+					});
+				});
+
+			});
+		</script>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<title>通知一覧</title>
+
+	<!-- 共通デザイン -->
+	<link th:href="@{/css/common.css}" rel="stylesheet" />
+	<link th:href="@{/css/header.css}" rel="stylesheet" />
+
+	<!-- 通知ページ専用デザイン -->
+	<link th:href="@{/css/notification.css}" rel="stylesheet" />
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="fragments/header :: siteHeader"></div>
+
+	<main class="notification-container">
+
+		<h2 class="page-title">通知</h2>
+
+		<!-- ★ ガラス風カード -->
+		<div class="notification-card">
+
+			<!-- 通知がある場合 -->
+			<div th:each="n : ${notifications}" class="notification-item"
+				th:classappend="${!n.readFlag} ? ' unread' : ''">
+
+				<!-- アイコン -->
+				<div class="notification-icon">🔔</div>
+
+				<!-- メッセージ -->
+				<div class="notification-text">
+					<p class="message" th:text="${n.type == 'like' 
+                                ? n.actorName + ' さんがあなたのレビューを「役に立った」と評価しました'
+                                : n.actorName + ' さんがあなたのレビューにコメントしました'}">
+					</p>
+
+					<p class="time" th:text="${#temporals.format(n.createdAt, 'yyyy/MM/dd HH:mm')}">
+					</p>
+
+					<!-- ★★★ 修正済み：レビューへのリンク ★★★ -->
+					<a class="review-link" th:href="@{/book/detail/{id}(id=${n.bookId})}">
+						レビューを見る
+					</a>
+
+					<!-- 既読ボタン -->
+					<form th:action="@{'/notifications/read/' + ${n.id}}" method="post">
+						<button type="submit" class="read-btn" th:if="${!n.readFlag}">
+							既読にする
+						</button>
+					</form>
+				</div>
+			</div>
+
+			<!-- 通知がない場合 -->
+			<p th:if="${#lists.isEmpty(notifications)}" class="no-notification">
+				通知はありません
+			</p>
+
+		</div>
+
+	</main>
+
+</body>
+
+</html>

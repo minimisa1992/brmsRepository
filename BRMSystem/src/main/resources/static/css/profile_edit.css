@@ -1,0 +1,109 @@
+@charset "UTF-8";
+
+body {
+	padding-top: 100px;
+}
+
+/* ================================
+   フォームだけ中央寄せするラッパー
+================================ */
+.edit-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px); /* ヘッダーの高さを引く */
+    padding-top: 20px;
+}
+
+/* ================================
+   ガラスカード（フォーム全体）
+================================ */
+.profile-container {
+    width: 600px;  /* ← ★ フォーム幅を広げた（自由に変更可） */
+
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+
+    padding: 30px 40px;
+    border-radius: 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+
+    text-align: center;
+}
+
+/* ラベル */
+.profile-container label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* 入力欄（共通） */
+.profile-container input[type="text"],
+.profile-container textarea {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(6px);
+}
+
+/* 入力欄（テキストボックス） */
+.profile-container input[type="text"] {
+    width: 100%; /* ← テキストボックスはカード幅に合わせる */
+}
+
+/* 自己紹介フォーム（textarea）だけ固定幅にする */
+.profile-container textarea {
+    width: 100%;  /* ← ★ 自己紹介欄が広がらないように固定 */
+    max-width: 100%; /* ← はみ出し防止 */
+	resize: none;
+}
+
+/* 保存ボタン（ガラス風） */
+.profile-container button {
+    width: 100%;
+    padding: 10px 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.profile-container button:hover {
+    background: rgba(255, 255, 255, 0.65);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 28px rgba(0,0,0,0.2);
+}
+
+/* 戻るリンク */
+.profile-container a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #4a90e2;
+    text-decoration: none;
+}
+
+.profile-container a:hover {
+    text-decoration: underline;
+}

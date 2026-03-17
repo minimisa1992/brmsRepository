@@ -1,0 +1,120 @@
+@charset "UTF-8";
+
+
+header, header *, nav, nav *, h1, h2, h3, a, span, li, ul {
+    font-family: "Yomogi", cursive !important;
+}
+
+/* ================================
+   ヘッダー全体（ガラス風）
+================================ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 40px;
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    border-radius: 0 0 18px 18px;
+}
+
+/* ================================
+   タイトル
+================================ */
+header h1 {
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #333;
+    margin: 0;
+
+    text-shadow:
+        0 2px 4px rgba(255, 255, 255, 0.6),
+        0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ================================
+   ナビゲーション
+================================ */
+header nav {
+    margin-right: 30px; /* ← nav 全体を右から離す（重要） */
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+/* ================================
+   リンク（li 全体が hover）
+================================ */
+header nav ul li {
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+header nav ul li:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+header nav ul li a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 5px 10px;
+    transition: 0.25s;
+}
+
+/* ログアウトだけ赤系 */
+.logout-link {
+    color: #b33 !important;
+}
+
+/* ================================
+   通知アイコン（見切れ対策）
+================================ */
+.notification-item {
+    position: relative;
+    padding-right: 18px; /* ← バッジ分の余白をしっかり確保 */
+    margin-right: 14px;  /* ← 右端からさらに余白を確保（重要） */
+}
+
+.notification-icon {
+    position: relative;
+    font-size: 20px;
+}
+
+/* 通知バッジ */
+.notification-icon .badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+
+    background-color: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 10px;
+
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
+}
